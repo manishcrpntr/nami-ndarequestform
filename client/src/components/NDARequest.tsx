@@ -43,6 +43,8 @@ export default function NDARequest({ opportunityName = 'Opportunity' }: NDAReque
                   alignItems: 'center',
                   gap: 3,
                   textAlign: 'center',
+                  transform: submitted ? 'translateY(-20px)' : 'translateY(0)',
+                  transition: 'transform 400ms ease-in-out',
                 }}
               >
                 <Typography
@@ -89,6 +91,8 @@ export default function NDARequest({ opportunityName = 'Opportunity' }: NDAReque
                   flexDirection: 'column',
                   alignItems: 'center',
                   textAlign: 'center',
+                  transform: submitted ? 'translateY(0)' : 'translateY(20px)',
+                  transition: 'transform 500ms ease-in-out',
                 }}
               >
                 <Typography
