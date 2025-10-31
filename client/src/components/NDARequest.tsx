@@ -1,16 +1,41 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Box, Card, CardContent, Typography, Button, Fade } from '@mui/material';
 
-interface NDARequestProps {
-  opportunityName?: string;
-}
+const ZAPIER_WEBHOOK_URL = 'https://hooks.zapier.com/hooks/catch/21047578/2f2q83b/';
 
-export default function NDARequest({ opportunityName = 'Opportunity' }: NDARequestProps) {
+export default function NDARequest() {
   const [submitted, setSubmitted] = useState(false);
+  const [urlParams, setUrlParams] = useState<URLSearchParams | null>(null);
+  const [buyerName, setBuyerName] = useState<string>('');
+  const [listingIdentifier, setListingIdentifier] = useState<string>('this opportunity');
 
-  const handleRequestNDA = () => {
-    console.log('NDA request submitted');
-    setSubmitted(true);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setUrlParams(params);
+    
+    const name = params.get('BuyerName');
+    const listing = params.get('ListingIdentifier');
+    
+    if (name) setBuyerName(name);
+    if (listing) setListingIdentifier(listing);
+  }, []);
+
+  const handleRequestNDA = async () => {
+    if (!urlParams) return;
+    
+    try {
+      const webhookUrl = `${ZAPIER_WEBHOOK_URL}?${urlParams.toString()}`;
+      await fetch(webhookUrl, {
+        method: 'GET',
+        mode: 'no-cors',
+      });
+      
+      console.log('NDA request submitted to Zapier webhook');
+      setSubmitted(true);
+    } catch (error) {
+      console.error('Error sending webhook:', error);
+      setSubmitted(true);
+    }
   };
 
   return (
@@ -47,6 +72,20 @@ export default function NDARequest({ opportunityName = 'Opportunity' }: NDAReque
                   transition: 'transform 400ms ease-in-out',
                 }}
               >
+                {buyerName && (
+                  <Typography
+                    variant="h6"
+                    component="p"
+                    sx={{
+                      color: 'text.secondary',
+                      mb: -1,
+                    }}
+                    data-testid="text-buyer-greeting"
+                  >
+                    Hello, {buyerName}!
+                  </Typography>
+                )}
+                
                 <Typography
                   variant="h5"
                   component="h1"
@@ -62,8 +101,9 @@ export default function NDARequest({ opportunityName = 'Opportunity' }: NDAReque
                       fontWeight: 700,
                       color: 'primary.main',
                     }}
+                    data-testid="text-listing-identifier"
                   >
-                    {opportunityName}
+                    {listingIdentifier}
                   </Box>{' '}
                   by signing your NDA:
                 </Typography>
@@ -112,7 +152,7 @@ export default function NDARequest({ opportunityName = 'Opportunity' }: NDAReque
                       color: 'primary.main',
                     }}
                   >
-                    {opportunityName}
+                    {listingIdentifier}
                   </Box>
                   !
                 </Typography>

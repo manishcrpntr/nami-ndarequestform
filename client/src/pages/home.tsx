@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <NDARequest opportunityName="Opportunity" />
+      <NDARequest />
     </ThemeProvider>
   );
 }
