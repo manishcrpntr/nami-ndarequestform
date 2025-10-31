@@ -4,9 +4,37 @@
 
 A single-page web application for requesting NDAs (Non-Disclosure Agreements). The application presents a centered card interface where users can request an NDA for a specific opportunity. Built with a Material UI frontend and Express backend, designed for simplicity and clarity with a focus on a single user interaction flow.
 
+**Key Features:**
+- Personalized user experience via URL parameters (buyer name and listing identifier)
+- One-time NDA request button with smooth fade animations
+- Zapier webhook integration for automated workflow processing
+- Material UI design with Nami Theme color scheme
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+
+## URL Parameter Integration
+
+The application accepts URL query parameters from external links to personalize the experience and forward data to backend systems:
+
+**Supported Parameters:**
+- `BuyerEmail`: Email address of the potential buyer
+- `BuyerName`: Name of the buyer (displays personalized greeting: "Hello, {BuyerName}!")
+- `ListingIdentifier`: Unique identifier for the opportunity (replaces {Opportunity} placeholder)
+- `utm_source`, `utm_medium`: Marketing tracking parameters (forwarded to Zapier)
+
+**Example URL:**
+```
+https://your-app.replit.dev/?BuyerEmail=amjad.felemban%40usenami.com&BuyerName=Amjad&ListingIdentifier=NMED003&utm_source=hs_email&utm_medium=email
+```
+
+**Zapier Webhook Integration:**
+- Endpoint: `https://hooks.zapier.com/hooks/catch/21047578/2f2q83b/`
+- All URL parameters are forwarded as query strings when user clicks the NDA request button
+- Uses `fetch` with `no-cors` mode for cross-origin compatibility
+- Graceful error handling ensures UI completes the flow even if webhook fails
+- One-time submission prevents duplicate webhook calls
 
 ## System Architecture
 
