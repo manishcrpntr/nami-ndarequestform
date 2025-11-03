@@ -50,7 +50,9 @@ https://your-app.replit.dev/?BuyerEmail=amjad.felemban%40usenami.com&BuyerName=A
 
 **Design Approach:**
 The application follows Material Design principles with a utility-focused, single-purpose interaction page. The UI centers around a card-based layout with minimal distractions:
-- Centered card with elevation (shadow depth 3)
+- Full-screen background image (Nami_Landing_Page.png) with 8px blur effect for subtle visual appeal
+- Background implemented via CSS ::before pseudo-element to keep card content sharp
+- Centered card with elevation (shadow depth 3) positioned above the blurred background
 - Maximum width of 600px for optimal readability
 - Responsive padding (32-48px based on screen size)
 - Typography using Montserrat font family

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Box, Card, CardContent, Typography, Button, Fade } from '@mui/material';
+import backgroundImage from '@assets/Nami_Landing_Page.png';
 
 const ZAPIER_WEBHOOK_URL = 'https://hooks.zapier.com/hooks/catch/21047578/2f2q83b/';
 
@@ -45,8 +46,22 @@ export default function NDARequest() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        bgcolor: 'background.default',
+        position: 'relative',
         px: 2,
+        '&::before': {
+          content: '""',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundImage: `url(${backgroundImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          filter: 'blur(8px)',
+          zIndex: 0,
+        },
       }}
     >
       <Card
@@ -56,6 +71,8 @@ export default function NDARequest() {
           width: '100%',
           px: { xs: 4, sm: 5, md: 6 },
           py: { xs: 4, sm: 5, md: 6 },
+          position: 'relative',
+          zIndex: 1,
         }}
       >
         <CardContent sx={{ p: 0, '&:last-child': { pb: 0 } }}>
